@@ -78,7 +78,7 @@ const rc=$("#regChips");REGS.forEach(r=>{const b=document.createElement("button"
 const pc=$("#priChips");[["all","전체(C 제외)"],["p1","1순위만"],["p12","1·2순위"],["todo","방문 안 한 곳만"]].forEach(([k,t])=>{const b=document.createElement("button");b.textContent=t;b.dataset.p=k;b.setAttribute("aria-pressed",k===pri);b.onclick=()=>{pri=k;paint(true)};pc.append(b)});
 const map=L.map("map",{zoomControl:true}).setView([37.8,127.05],10);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
-let cl=L.markerClusterGroup({maxClusterRadius:16,disableClusteringAtZoom:13,spiderfyOnMaxZoom:true,showCoverageOnHover:false}).addTo(map),stl=L.layerGroup().addTo(map);
+let cl=L.markerClusterGroup({maxClusterRadius:12,disableClusteringAtZoom:11,spiderfyOnMaxZoom:true,showCoverageOnHover:false}).addTo(map),stl=L.layerGroup().addTo(map);
 function mk(d){const v=vis(d),s=sel.has(d.id);const r=Math.max(7,Math.min(17,5+d.vac/6));
  const m=L.circleMarker(d.ll,{radius:r,weight:s?3:2,color:s?"#a3541c":(v?"#7b8499":"#1c2b46"),fillColor:s?"#a3541c":(v?"#9aa3b5":(d.pri===1?"#1c2b46":d.pri===2?"#ffffff":"#dfe4ee")),fillOpacity:v?.6:.92,bubblingMouseEvents:false});
  m.bindTooltip(d.name,{direction:"top"});m.on("click",e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);open(d)});return m}
@@ -117,4 +117,8 @@ function tab(t){document.querySelectorAll(".tabs button").forEach(b=>b.setAttrib
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
 paint(true);
 window.addEventListener("load",()=>setTimeout(()=>paint(true),200));
+let moved=false;map.on("dragstart zoomstart",()=>{moved=true});
+map.on("zoomstart",()=>{});
+if(window.ResizeObserver){let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>{if(!$("#vMap").hidden){map.invalidateSize();if(!moved)paint(true)}},150)}).observe($("#map"))}
+document.querySelectorAll("#regChips button,#priChips button").forEach(b=>b.addEventListener("click",()=>{moved=false}));
 </script></body></html>
