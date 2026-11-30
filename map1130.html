@@ -80,8 +80,8 @@ const map=L.map("map",{zoomControl:true}).setView([37.8,127.05],10);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
 let cl=L.markerClusterGroup({maxClusterRadius:38,showCoverageOnHover:false}).addTo(map),stl=L.layerGroup().addTo(map);
 function mk(d){const v=vis(d),s=sel.has(d.id);const r=Math.max(7,Math.min(17,5+d.vac/6));
- const m=L.circleMarker(d.ll,{radius:r,weight:s?3:2,color:s?"#a3541c":(v?"#7b8499":"#1c2b46"),fillColor:s?"#a3541c":(v?"#9aa3b5":(d.pri===1?"#1c2b46":"#ffffff")),fillOpacity:v?.6:.92});
- m.bindTooltip(d.name,{direction:"top"});m.on("click",()=>open(d));return m}
+ const m=L.circleMarker(d.ll,{radius:r,weight:s?3:2,color:s?"#a3541c":(v?"#7b8499":"#1c2b46"),fillColor:s?"#a3541c":(v?"#9aa3b5":(d.pri===1?"#1c2b46":"#ffffff")),fillOpacity:v?.6:.92,bubblingMouseEvents:false});
+ m.bindTooltip(d.name,{direction:"top"});m.on("click",e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);open(d)});return m}
 function paint(fit){
  document.querySelectorAll("#regChips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r===reg));
  document.querySelectorAll("#priChips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===pri));
